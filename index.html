@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Matemática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .operations {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .btn-suma {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-suma:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-resta {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-resta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-multiplicacion {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .btn-multiplicacion:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-division {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .btn-division:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 233, 123, 0.4);
+        }
+
+        .btn-limpiar {
+            width: 100%;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+
+        .btn-limpiar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(250, 112, 154, 0.4);
+        }
+
+        .resultado-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .resultado-titulo {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .resultado {
+            font-size: 28px;
+            color: #333;
+            font-weight: bold;
+            word-break: break-all;
+            min-height: 35px;
+            display: flex;
+            align-items: center;
+        }
+
+        .resultado-operacion {
+            color: #999;
+            font-size: 12px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            padding: 10px;
+            background: #fadbd8;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: #27ae60;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 25px;
+            }
+
+            .operations {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            button {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Calculadora Matemática</h1>
+
+        <div class="input-group">
+            <label for="numero1">Primer Número:</label>
+            <input type="number" id="numero1" placeholder="Ingrese el primer número" step="any">
+        </div>
+
+        <div class="input-group">
+            <label for="numero2">Segundo Número:</label>
+            <input type="number" id="numero2" placeholder="Ingrese el segundo número" step="any">
+        </div>
+
+        <div class="operations">
+            <button class="btn-suma" onclick="calcularSuma()">➕ Suma</button>
+            <button class="btn-resta" onclick="calcularResta()">➖ Resta</button>
+            <button class="btn-multiplicacion" onclick="calcularMultiplicacion()">✖️ Multiplicación</button>
+            <button class="btn-division" onclick="calcularDivision()">➗ División</button>
+            <button class="btn-limpiar" onclick="limpiar()">🔄 Limpiar</button>
+        </div>
+
+        <div class="resultado-container" id="resultadoContainer" style="display: none;">
+            <div class="resultado-titulo">Resultado:</div>
+            <div class="resultado" id="resultado">0</div>
+            <div class="resultado-operacion" id="operacion"></div>
+        </div>
+
+        <div id="errorContainer"></div>
+    </div>
+
+    <script>
+        function obtenerNumeros() {
+            const numero1 = parseFloat(document.getElementById('numero1').value);
+            const numero2 = parseFloat(document.getElementById('numero2').value);
+            const errorContainer = document.getElementById('errorContainer');
+
+            // Limpiar errores previos
+            errorContainer.innerHTML = '';
+
+            // Validar que los números sean válidos
+            if (isNaN(numero1) || isNaN(numero2)) {
+                errorContainer.innerHTML = '<div class="error">⚠️ Por favor, ingrese números válidos en ambos campos</div>';
+                document.getElementById('resultadoContainer').style.display = 'none';
+                return null;
+            }
+
+            return { numero1, numero2 };
+        }
+
+        function mostrarResultado(resultado, operacion, detalles) {
+            const resultadoContainer = document.getElementById('resultadoContainer');
+            const resultadoElement = document.getElementById('resultado');
+            const operacionElement = document.getElementById('operacion');
+            const errorContainer = document.getElementById('errorContainer');
+
+            errorContainer.innerHTML = '';
+
+            // Verificar si el resultado es válido
+            if (!isFinite(resultado)) {
+                if (operacion === 'División') {
+                    errorContainer.innerHTML = '<div class="error">⚠️ No se puede dividir entre cero</div>';
+                } else {
+                    errorContainer.innerHTML = '<div class="error">⚠️ Error en el cálculo</div>';
+                }
+                resultadoContainer.style.display = 'none';
+                return;
+            }
+
+            // Mostrar resultado
+            const resultadoFormato = Number.isInteger(resultado) ? resultado : resultado.toFixed(6).replace(/\.?0+$/, '');
+            resultadoElement.textContent = resultadoFormato;
+            operacionElement.textContent = detalles;
+            resultadoContainer.style.display = 'block';
+        }
+
+        function calcularSuma() {
+            const numeros = obtenerNumeros();
+            if (numeros) {
+                const resultado = numeros.numero1 + numeros.numero2;
+                const detalles = `${numeros.numero1} + ${numeros.numero2} = ${resultado}`;
+                mostrarResultado(resultado, 'Suma', detalles);
+            }
+        }
+
+        function calcularResta() {
+            const numeros = obtenerNumeros();
+            if (numeros) {
+                const resultado = numeros.numero1 - numeros.numero2;
+                const detalles = `${numeros.numero1} - ${numeros.numero2} = ${resultado}`;
+                mostrarResultado(resultado, 'Resta', detalles);
+            }
+        }
+
+        function calcularMultiplicacion() {
+            const numeros = obtenerNumeros();
+            if (numeros) {
+                const resultado = numeros.numero1 * numeros.numero2;
+                const detalles = `${numeros.numero1} × ${numeros.numero2} = ${resultado}`;
+                mostrarResultado(resultado, 'Multiplicación', detalles);
+            }
+        }
+
+        function calcularDivision() {
+            const numeros = obtenerNumeros();
+            if (numeros) {
+                if (numeros.numero2 === 0) {
+                    document.getElementById('errorContainer').innerHTML = '<div class="error">⚠️ No se puede dividir entre cero</div>';
+                    document.getElementById('resultadoContainer').style.display = 'none';
+                    return;
+                }
+                const resultado = numeros.numero1 / numeros.numero2;
+                const detalles = `${numeros.numero1} ÷ ${numeros.numero2} = ${resultado.toFixed(6).replace(/\.?0+$/, '')}`;
+                mostrarResultado(resultado, 'División', detalles);
+            }
+        }
+
+        function limpiar() {
+            document.getElementById('numero1').value = '';
+            document.getElementById('numero2').value = '';
+            document.getElementById('resultadoContainer').style.display = 'none';
+            document.getElementById('errorContainer').innerHTML = '';
+            document.getElementById('numero1').focus();
+        }
+
+        // Permitir calcular con Enter
+        document.getElementById('numero2').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calcularSuma();
+            }
+        });
+    </script>
+</body>
+</html>
